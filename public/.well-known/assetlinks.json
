@@ -1,8 +1,8 @@
 [{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "app.vercel.rythu_market_rythu_market.twa",
-    "sha256_cert_fingerprints": ["56:CE:98:71:D0:B1:52:F7:0C:D8:69:13:50:14:E3:E9:D1:DC:79:F1:9A:FF:4A:09:3E:5A:0E:C3:53:17:CE:01"]
-  }
-}]
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.rythu_market.twa",
+        "sha256_cert_fingerprints": ["57:E9:AA:15:2F:38:1C:D4:71:23:54:6E:87:62:DA:95:45:1B:EC:C1:45:77:06:00:1A:3E:40:72:D5:51:C5:49"]
+      }
+    }]
