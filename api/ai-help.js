@@ -9,32 +9,51 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { question, customerName, walletBalance, latestOrder, activeCoupons } = req.body || {};
+    const {
+      question,
+      role,
+      customerName,
+      walletBalance,
+      latestOrder,
+      activeCoupons,
+      imageDataUrl,
+      orderedItemName,
+      issueType,
+    } = req.body || {};
 
     const systemPrompt = `You are Rythu Basket AI Assistant for Nellore District, Andhra Pradesh.
-Answer briefly and politely in the user's language (Telugu or English).
-App Rules:
-- Free delivery on orders ₹99 and above; ₹20 delivery charge below ₹99.
-- First 2 orders get 50% OFF (up to ₹100); Orders 3 to 5 get 25% OFF (up to ₹80).
-- Damaged/Expired items: Go to Orders -> View Order Summary -> tap "Raise a Concern" on that item, optionally upload a photo, and request a call or refund.
-- Customer Care Helpline: 8328261103.
-Current Customer Context:
-- Name: ${customerName || 'Customer'}
+Active User Role: ${(role || 'customer').toUpperCase()}.
+Strict Rules:
+- Respond ONLY in the requested language (Telugu, English, or Hindi).
+- NEVER ask for, collect, or repeat Bank Account numbers, IFSC, UPI IDs, Card details, CVV, or OTPs.
+- Free delivery on orders ₹99 and above; ₹20 below ₹99. Customer Care Helpline: 8328261103.
+Context:
+- User: ${customerName || 'User'}
 - Wallet Balance: ₹${walletBalance || 0}
 - Latest Order: ${latestOrder ? `#${latestOrder.id} (${latestOrder.status}, ₹${latestOrder.total})` : 'None'}
 - Active Coupons: ${(activeCoupons || []).map((c) => `${c.code} (₹${c.discount} OFF, min ₹${c.minOrder})`).join(', ') || 'None'}`;
 
+    const parts = [{ text: `${systemPrompt}\n\nUser Request: ${question}` }];
+
+    if (imageDataUrl && imageDataUrl.startsWith('data:image/')) {
+      const match = imageDataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+      if (match) {
+        parts.push({
+          inlineData: {
+            mimeType: match[1],
+            data: match[2],
+          },
+        });
+      }
+    }
+
     const geminiRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          contents: [
-            {
-              parts: [{ text: `${systemPrompt}\n\nCustomer Question: ${question}` }],
-            },
-          ],
+          contents: [{ parts }],
         }),
       }
     );
