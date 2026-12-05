@@ -7869,10 +7869,10 @@ return (
                   );
                 })}
               </div>
-              }
+              )}
             </main>
           );
-        })()}
+        )}
 
         {activeTab === 'support' && (
           <main className="p-4 text-xs text-center">
