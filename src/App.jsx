@@ -4517,7 +4517,7 @@ return (
                 </div>
               );
             })()
-            ) : profileSubView === 'Wholesale Buyers' || profileSubView === 'Retail Buyers' ? (
+            : profileSubView === 'Wholesale Buyers' || profileSubView === 'Retail Buyers' ? (
               <div className="space-y-1.5">
                 {orders.filter((o) => o.buyerRole === (profileSubView === 'Wholesale Buyers' ? 'wholesale' : 'retail')).length === 0 ? (
                   <p className="text-slate-500 font-bold">No {profileSubView.toLowerCase()} orders yet.</p>
@@ -9117,7 +9117,7 @@ return (
                 </div>
               );
             })()
-            ) : profileSubView === 'Wholesale Buyers' || profileSubView === 'Retail Buyers' ? (
+            : profileSubView === 'Wholesale Buyers' || profileSubView === 'Retail Buyers' ? (
               <div className="space-y-1.5">
                 {orders.filter((o) => o.buyerRole === (profileSubView === 'Wholesale Buyers' ? 'wholesale' : 'retail')).length === 0 ? (
                   <p className="text-slate-500 font-bold">No {profileSubView.toLowerCase()} orders yet.</p>
