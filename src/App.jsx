@@ -8986,7 +8986,6 @@ return (
                 <strong>{profileSubView}</strong> is active for <strong>{currentUser.name}</strong> ({currentUser.address || 'Nellore'}). Need help? Call <strong>8328261103</strong>.
               </p>
             )}
-            )}
           </div>
         )}
 
