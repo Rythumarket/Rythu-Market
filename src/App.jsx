@@ -749,8 +749,10 @@ const LiveScooterMap = ({
     );
   }
 
-  const liveBadge = roadStats
-    ? `${headingToPickupNow || isSellerPickupMode ? '🛵 To Pickup' : '🛵 To Delivery'}: ${\n        roadStats.distM < 1000 ? `${roadStats.distM} m` : `${(roadStats.distM / 1000).toFixed(1)} km`\n      } • ~${roadStats.mins} min`
+    const liveBadge = roadStats
+    ? `${headingToPickupNow || isSellerPickupMode ? '🛵 To Pickup' : '🛵 To Delivery'}: ${
+        roadStats.distM < 1000 ? `${roadStats.distM} m` : `${(roadStats.distM / 1000).toFixed(1)} km`
+      } • ~${roadStats.mins} min`
     : badgeText;
 
   return (
