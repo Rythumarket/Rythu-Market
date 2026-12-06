@@ -8691,8 +8691,8 @@ return (
                   )}
                 </main>
               );
-                        })()}
-            {profileSubView === 'My Wallet' ? (
+                                    })()}
+            {profileSubView === 'My Wallet' && (
               <div className="space-y-2">
                 <div className="bg-white p-3 rounded-xl border border-emerald-200 flex items-center justify-between">
                   <span className="font-bold text-slate-600">Available Wallet Balance</span>
