@@ -8733,7 +8733,7 @@ return (
                   );
                 })()}
               </div>
-            ) : profileSubView === 'Inventory Management' || profileSubView === 'Available Stock' ? (
+        {profileSubView === 'Inventory Management' || profileSubView === 'Available Stock' ? (
               <div className="space-y-2">
                 {products.filter((p) => p.farmerId === currentUser.id).length === 0 ? (
                   <p className="text-slate-500 font-bold">No items listed in your stock yet.</p>
