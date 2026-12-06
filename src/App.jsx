@@ -16872,13 +16872,13 @@ const walletAlertObj = {
             <User className="h-5 w-5 mb-0.5" />
             <span>Profile</span>
           </button>
-        </nav>
-      </div>
-    );
-  return renderSharedProfileTab();
-
+              </nav>
+    </div>
+  );
 }
 
+return renderSharedProfileTab();
+}
 
 function Share2Icon() {
   return (
