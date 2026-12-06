@@ -15502,20 +15502,19 @@ const walletAlertObj = {
                           Already Called? Proceed to Refund / Replacement →
                         </button>
                       </div>
-                    ) : (
+                                        ) : (
                       <>
-
-                    <div>
-                      <label className="text-[10px] font-extrabold text-slate-500 uppercase block mb-1">
-                        Refund Amount (₹)
-                      </label>
-                      <input
-                        type="number"
-                        value={refundAmountInput}
-                        onChange={(e) => setRefundAmountInput(e.target.value)}
-                        className="w-full bg-slate-50 border-2 border-emerald-200 rounded-xl px-3.5 py-2.5 font-extrabold text-sm text-[#15803D]"
-                      />
-                    </div>
+                        <div>
+                          <label className="text-[10px] font-extrabold text-slate-500 uppercase block mb-1">
+                            Refund Amount (₹)
+                          </label>
+                          <input
+                            type="number"
+                            value={refundAmountInput}
+                            onChange={(e) => setRefundAmountInput(e.target.value)}
+                            className="w-full bg-slate-50 border-2 border-emerald-200 rounded-xl px-3.5 py-2.5 font-extrabold text-sm text-[#15803D]"
+                          />
+                        </div>
 
                     <div className="space-y-2">
                       <label className="text-[10px] font-extrabold text-slate-500 uppercase block">
@@ -15618,7 +15617,7 @@ const walletAlertObj = {
                           setRefundModal(null);
                           notify(`Free Replacement Approved for ${refundModal.itemName}!`);
                         }}
-                        className="w-full bg-sky-700 hover:bg-sky-800 text-white font-extrabold py-3 rounded-2xl shadow-md text-[11px]"
+                                                className="w-full bg-sky-700 hover:bg-sky-800 text-white font-extrabold py-3 rounded-2xl shadow-md text-[11px]"
                       >
                         Issue Replacement
                       </button>
@@ -16872,9 +16871,11 @@ const walletAlertObj = {
             <User className="h-5 w-5 mb-0.5" />
             <span>Profile</span>
           </button>
-        </nav>
+                </nav>
       </div>
     );
+  }
+
   return renderSharedProfileTab();
 }
 
@@ -16889,3 +16890,4 @@ function Share2Icon() {
     </svg>
   );
 }
+
