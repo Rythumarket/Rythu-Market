@@ -11374,4 +11374,5 @@ Credit Customer Wallet
             </button>
             <button
               type="button"
-              onClick={() => setAdminTab
+              onClick={() => setAdminTab('catalogue')}
+
